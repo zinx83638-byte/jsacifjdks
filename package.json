@@ -1,0 +1,16 @@
+{
+  "name": "kzrhsiiiiii-profile",
+  "version": "1.0.0",
+  "description": "Personal profile page with Discord and Spotify integration",
+  "scripts": {
+    "dev": "python -m http.server 8000",
+    "start": "python -m http.server 8000"
+  },
+  "keywords": [
+    "profile",
+    "discord",
+    "spotify"
+  ],
+  "author": "kzrhsiiiiii",
+  "license": "MIT"
+}

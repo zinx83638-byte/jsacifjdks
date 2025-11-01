@@ -1,0 +1,62 @@
+========================================
+IMÁGENES NECESARIAS PARA TU PERFIL
+========================================
+
+Coloca estos archivos en esta carpeta (assets/):
+
+1. FOTO DE PERFIL:
+   - profile.gif (o profile.png)
+   - Tamaño recomendado: 150x150px
+   - Puede ser GIF animado o imagen estática
+
+2. BADGES (INSIGNIAS):
+   - verified.gif - Badge de verificado
+   - staff.gif - Badge de staff
+   - owner.gif - Badge de owner
+   - developer.png - Badge de developer
+   - partner.gif - Badge de partner
+   - Tamaño: 24x24px cada uno
+
+3. SPOTIFY:
+   - album-placeholder.jpg - Imagen por defecto del álbum
+   - Tamaño: 80x80px o más
+   - Actualiza esta imagen con la portada del álbum actual
+
+========================================
+DÓNDE CONSEGUIR LAS IMÁGENES
+========================================
+
+BADGES DE DISCORD:
+- Puedes descargar badges de Discord desde:
+  https://discord.com/assets
+  
+- O usar emojis/iconos personalizados
+
+FOTO DE PERFIL:
+- Usa tu foto actual de Discord
+- O cualquier imagen que quieras
+
+ÁLBUM DE SPOTIFY:
+- Copia la URL de la portada del álbum desde Spotify
+- Descárgala y guárdala como album-placeholder.jpg
+
+========================================
+FORMATO DE ARCHIVOS
+========================================
+
+Formatos aceptados:
+- PNG (recomendado para badges)
+- GIF (para animaciones)
+- JPG (para fotos)
+- WEBP (alternativa moderna)
+
+========================================
+NOTAS IMPORTANTES
+========================================
+
+1. Los nombres de archivo deben coincidir exactamente con los mencionados arriba
+2. Si usas otros nombres, actualiza config.js
+3. Mantén las imágenes pequeñas para carga rápida
+4. Los GIFs animados se ven mejor para badges y perfil
+
+========================================

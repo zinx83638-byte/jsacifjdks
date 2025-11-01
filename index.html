@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PR2 - kzrhsiiiiii</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background: #0a0a0a;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: #fff;
+            cursor: url('cursor.png'), auto;
+            overflow-x: hidden;
+        }
+
+        .container {
+            display: flex;
+            gap: 30px;
+            max-width: 900px;
+            align-items: flex-start;
+            opacity: 0;
+            animation: fadeInContainer 0.8s ease-out forwards;
+        }
+        
+        @keyframes fadeInContainer {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Profile Card */
+        .profile-card {
+            background: rgba(15, 15, 15, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 40px;
+            width: 340px;
+            text-align: center;
+            transition: transform 0.1s ease-out;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            opacity: 0;
+            animation: slideInLeft 0.6s ease-out 0.3s forwards;
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .profile-card:hover {
+            transform: scale(1.02);
+        }
+
+        .avatar-wrapper {
+            position: relative;
+            display: inline-block;
+            margin: 0 auto 24px;
+            opacity: 0;
+            animation: scaleIn 0.5s ease-out 0.6s forwards;
+        }
+        
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.5) rotate(-10deg);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+            }
+        }
+
+        .avatar {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 56px;
+            font-weight: 700;
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .status-indicator {
+            position: absolute;
+            bottom: 4px;
+            right: 4px;
+            width: 32px;
+            height: 32px;
+            background: #23a55a;
+            border-radius: 50%;
+            border: 5px solid rgba(15, 15, 15, 0.95);
+            box-shadow: 0 0 0 2px rgba(15, 15, 15, 0.95);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .profile-name {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #fff;
+            text-shadow: 
+                0 0 10px rgba(255, 255, 255, 0.6),
+                0 0 20px rgba(102, 126, 234, 0.5),
+                0 0 30px rgba(118, 75, 162, 0.4),
+                0 0 40px rgba(102, 126, 234, 0.3);
+            animation: glow 2s ease-in-out infinite;
+            display: inline-block;
+        }
+        
+        .profile-name .letter {
+            display: inline-block;
+            animation: koreanGlitch 0.15s infinite;
+        }
+        
+        @keyframes koreanGlitch {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                text-shadow: 
+                    0 0 10px rgba(255, 255, 255, 0.6),
+                    0 0 20px rgba(102, 126, 234, 0.5),
+                    0 0 30px rgba(118, 75, 162, 0.4),
+                    0 0 40px rgba(102, 126, 234, 0.3);
+            }
+            50% {
+                text-shadow: 
+                    0 0 15px rgba(255, 255, 255, 0.9),
+                    0 0 30px rgba(102, 126, 234, 0.7),
+                    0 0 45px rgba(118, 75, 162, 0.6),
+                    0 0 60px rgba(102, 126, 234, 0.4);
+            }
+        }
+
+        .username {
+            font-size: 15px;
+            color: #a0a0a0;
+            margin-bottom: 16px;
+        }
+
+        .bio {
+            font-size: 14px;
+            color: #d0d0d0;
+            margin-bottom: 24px;
+        }
+
+        .badges {
+            display: none;
+        }
+
+        /* Content Section */
+        .content-section {
+            width: 420px;
+            opacity: 0;
+            animation: slideInRight 0.6s ease-out 0.5s forwards;
+        }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .activity-card {
+            background: rgba(15, 15, 15, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 16px;
+            opacity: 0;
+            animation: fadeInUp 0.5s ease-out forwards;
+        }
+        
+        .activity-card:nth-child(1) {
+            animation-delay: 0.7s;
+        }
+        
+        .activity-card:nth-child(2) {
+            animation-delay: 0.85s;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .activity-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .spotify-header {
+            color: #1ed760;
+        }
+
+        .game-header {
+            color: #5865f2;
+        }
+
+        .activity-content {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .activity-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 12px;
+            object-fit: cover;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .activity-details {
+            flex: 1;
+        }
+
+        .activity-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .activity-subtitle {
+            font-size: 13px;
+            color: #a0a0a0;
+        }
+
+        .spotify-progress {
+            margin-top: 12px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+            overflow: hidden;
+            margin-bottom: 6px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #1ed760;
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+
+        .progress-time {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: #808080;
+        }
+
+        .album-name {
+            font-size: 12px;
+            color: #808080;
+            margin-top: 2px;
+        }
+
+        .social-link {
+            background: rgba(15, 15, 15, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s;
+            margin-bottom: 12px;
+            opacity: 0;
+            animation: fadeInUp 0.4s ease-out forwards;
+        }
+        
+        .social-link:nth-child(1) {
+            animation-delay: 0.9s;
+        }
+        
+        .social-link:nth-child(2) {
+            animation-delay: 1s;
+        }
+        
+        .social-link:nth-child(3) {
+            animation-delay: 1.1s;
+        }
+        
+        .social-link:nth-child(4) {
+            animation-delay: 1.2s;
+        }
+
+        .social-link:hover {
+            background: rgba(25, 25, 25, 0.95);
+            border-color: rgba(255, 255, 255, 0.15);
+            transform: translateX(4px);
+        }
+
+        .social-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+        }
+
+        .social-info {
+            flex: 1;
+        }
+
+        .social-name {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .social-username {
+            font-size: 13px;
+            color: #808080;
+        }
+
+        @media (max-width: 900px) {
+            .container {
+                flex-direction: column;
+                align-items: center;
+            }
+            .profile-card, .content-section {
+                width: 100%;
+                max-width: 420px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Profile Card -->
+        <div class="profile-card">
+            <div class="avatar-wrapper">
+                <div class="avatar" id="avatarContainer">
+                    <span id="avatarText">PR</span>
+                </div>
+                <div class="status-indicator" id="statusIndicator"></div>
+            </div>
+            <h1 class="profile-name" id="profileName"></h1>
+            <p class="username" id="username">kzrhsiiiiii • She/Her</p>
+            <p class="bio">heavenly | 🖤</p>
+            <div class="badges">
+                <span class="badge" title="Verified">✓</span>
+                <span class="badge" title="Staff">⚡</span>
+                <span class="badge" title="Owner">👑</span>
+                <span class="badge" title="Developer">💻</span>
+            </div>
+        </div>
+
+        <!-- Content Section -->
+        <div class="content-section">
+            <!-- Spotify/Activity will be injected here -->
+            <div id="activities"></div>
+
+            <!-- Social Links -->
+            <div id="socialLinks"></div>
+        </div>
+    </div>
+
+    <script>
+        
+        const DISCORD_USER_ID = '1295952358848856068'; 
+
+        const config = {
+            socials: [
+                {
+                    name: 'Spotify',
+                    url: 'https://open.spotify.com/user/31fkhqa6tlmzsb75oc4tk5vc7swy',
+                    icon: '<svg viewBox="0 0 24 24" fill="#1ed760"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>'
+                },
+                {
+                    name: 'TikTok',
+                    url: 'https://www.tiktok.com/@foxtedeee',
+                    icon: '<svg viewBox="0 0 24 24" fill="#ffffff"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>'
+                },
+                {
+                    name: 'YouTube',
+                    url: 'https://www.youtube.com/@Foxtede',
+                    icon: '<svg viewBox="0 0 24 24" fill="#FF0000"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>'
+                },
+                {
+                    name: 'Roblox',
+                    url: 'https://www.roblox.com/users/kzrhsiii',
+                    icon: '<svg viewBox="0 0 24 24" fill="#ffffff"><path d="M18.926 23.998L0.002 18.521 5.479 0l18.924 5.477-5.477 18.521zm-9.678-7.598l3.663 1.059 1.059-3.663-3.663-1.059-1.059 3.663z"/></svg>'
+                }
+            ]
+        };
+
+        let storedUsername = 'kzrhsiiiiii';
+
+        async function fetchLanyard() {
+            try {
+                const response = await fetch(`https://api.lanyard.rest/v1/users/${DISCORD_USER_ID}`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    updateUI(data.data);
+                }
+            } catch (error) {
+                console.error('Error fetching Lanyard:', error);
+            }
+        }
+
+        function updateUI(lanyardData) {
+            const activitiesDiv = document.getElementById('activities');
+            activitiesDiv.innerHTML = '';
+
+            const statusColors = {
+                online: '#23a55a',
+                idle: '#f0b232',
+                dnd: '#f23f43',
+                offline: '#80848e'
+            };
+
+                if (lanyardData.discord_user) {
+                storedUsername = lanyardData.discord_user.username;
+                document.getElementById('username').textContent = 
+                    `${lanyardData.discord_user.username} • She/Her`;
+                
+                const avatarContainer = document.getElementById('avatarContainer');
+                if (lanyardData.discord_user.avatar) {
+                    const avatarUrl = `https://cdn.discordapp.com/avatars/${lanyardData.discord_user.id}/${lanyardData.discord_user.avatar}.png?size=256`;
+                    avatarContainer.innerHTML = `<img src="${avatarUrl}" alt="Avatar">`;
+                }
+            }
+
+            const statusIndicator = document.getElementById('statusIndicator');
+            if (statusIndicator) {
+                statusIndicator.style.background = statusColors[lanyardData.discord_status] || '#80848e';
+            }
+
+            if (lanyardData.spotify) {
+                const spotify = lanyardData.spotify;
+                
+                const now = Date.now();
+                const elapsed = now - spotify.timestamps.start;
+                const duration = spotify.timestamps.end - spotify.timestamps.start;
+                const progress = Math.min((elapsed / duration) * 100, 100);
+                
+                const formatTime = (ms) => {
+                    const totalSeconds = Math.floor(ms / 1000);
+                    const minutes = Math.floor(totalSeconds / 60);
+                    const seconds = totalSeconds % 60;
+                    return `${minutes}:${seconds.toString().padStart(2, '0')}`;
+                };
+                
+                activitiesDiv.innerHTML += `
+                    <div class="activity-card">
+                        <div class="activity-header spotify-header">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="#1ed760">
+                                <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+                            </svg>
+                            Escuchando en Spotify
+                        </div>
+                        <div class="activity-content">
+                            <img src="${spotify.album_art_url}" class="activity-image" alt="Album Art">
+                            <div class="activity-details">
+                                <div class="activity-title">${spotify.song}</div>
+                                <div class="activity-subtitle">de ${spotify.artist}</div>
+                                <div class="album-name">en ${spotify.album}</div>
+                            </div>
+                        </div>
+                        <div class="spotify-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: ${progress}%"></div>
+                            </div>
+                            <div class="progress-time">
+                                <span>${formatTime(elapsed)}</span>
+                                <span>${formatTime(duration)}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (lanyardData.activities && lanyardData.activities.length > 0) {
+                lanyardData.activities.forEach(activity => {
+                    if (activity.type === 0) { 
+                        const largeImage = activity.assets?.large_image 
+                            ? `https://cdn.discordapp.com/app-assets/${activity.application_id}/${activity.assets.large_image}.png`
+                            : '';
+                        
+                        activitiesDiv.innerHTML += `
+                            <div class="activity-card">
+                                <div class="activity-header game-header">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="#5865f2">
+                                        <path d="M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2M12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4M12,6A6,6 0 0,1 18,12A6,6 0 0,1 12,18A6,6 0 0,1 6,12A6,6 0 0,1 12,6Z"/>
+                                    </svg>
+                                    Jugando ${activity.name}
+                                </div>
+                                <div class="activity-content">
+                                    ${largeImage ? `<img src="${largeImage}" class="activity-image" alt="${activity.name}">` : '<div class="activity-image"></div>'}
+                                    <div class="activity-details">
+                                        <div class="activity-title">${activity.details || activity.name}</div>
+                                        <div class="activity-subtitle">${activity.state || ''}</div>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }
+                });
+            }
+        }
+
+        function renderSocialLinks() {
+            const socialLinksDiv = document.getElementById('socialLinks');
+            socialLinksDiv.innerHTML = config.socials.map(social => `
+                <a href="${social.url}" target="_blank" class="social-link">
+                    <div class="social-icon">${social.icon}</div>
+                    <div class="social-info">
+                        <div class="social-name">${social.name}</div>
+                    </div>
+                </a>
+            `).join('');
+        }
+
+        const koreanChars = [
+            'ㄱ', 'ㄴ', 'ㄷ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅅ', 'ㅇ', 'ㅈ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ',
+            'ㅏ', 'ㅑ', 'ㅓ', 'ㅕ', 'ㅗ', 'ㅛ', 'ㅜ', 'ㅠ', 'ㅡ', 'ㅣ',
+            '가', '나', '다', '라', '마', '바', '사', '아', '자', '차', '카', '타', '파', '하',
+            '고', '노', '도', '로', '모', '보', '소', '오', '조', '초', '코', '토', '포', '호',
+            '구', '누', '두', '루', '무', '부', '수', '우', '주', '추', '쿠', '투', '푸', '후'
+        ];
+        
+        const finalText = 'PR2';
+        const profileNameEl = document.getElementById('profileName');
+        
+        finalText.split('').forEach((char, index) => {
+            const span = document.createElement('span');
+            span.className = 'letter';
+            span.setAttribute('data-final', char);
+            span.setAttribute('data-index', index);
+            span.textContent = char;
+            profileNameEl.appendChild(span);
+        });
+        
+        const letters = profileNameEl.querySelectorAll('.letter');
+        letters.forEach((letter, index) => {
+            let iterations = 0;
+            const maxIterations = 15 + (index * 5); 
+            
+            const interval = setInterval(() => {
+                if (iterations < maxIterations) {
+                    letter.textContent = koreanChars[Math.floor(Math.random() * koreanChars.length)];
+                    iterations++;
+                } else {
+                    letter.textContent = letter.getAttribute('data-final');
+                    clearInterval(interval);
+                }
+            }, 50);
+        });
+
+        const profileCard = document.querySelector('.profile-card');
+        
+        profileCard.addEventListener('mousemove', (e) => {
+            const rect = profileCard.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            
+            const rotateX = (y - centerY) / 10;
+            const rotateY = (centerX - x) / 10;
+            
+            profileCard.style.transform = `
+                perspective(1000px)
+                rotateX(${rotateX}deg)
+                rotateY(${rotateY}deg)
+                scale(1.02)
+            `;
+        });
+        
+        profileCard.addEventListener('mouseleave', () => {
+            profileCard.style.transform = `
+                perspective(1000px)
+                rotateX(0deg)
+                rotateY(0deg)
+                scale(1)
+            `;
+        });
+
+        const titleKoreanChars = [
+            'ㄱ', 'ㄴ', 'ㄷ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅅ', 'ㅇ', 'ㅈ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ',
+            'ㅏ', 'ㅑ', 'ㅓ', 'ㅕ', 'ㅗ', 'ㅛ', 'ㅜ', 'ㅠ', 'ㅡ', 'ㅣ',
+            '가', '나', '다', '라', '마', '바', '사', '아', '자', '차', '카', '타', '파', '하'
+        ];
+        
+        const finalTitle = 'PR2 - kzrhsiiiiii';
+        let titleIterations = 0;
+        const maxTitleIterations = 30;
+        
+        const titleInterval = setInterval(() => {
+            if (titleIterations < maxTitleIterations) {
+                let randomTitle = '';
+                for (let i = 0; i < finalTitle.length; i++) {
+                    if (finalTitle[i] === ' ' || finalTitle[i] === '-') {
+                        randomTitle += finalTitle[i];
+                    } else {
+                        randomTitle += titleKoreanChars[Math.floor(Math.random() * titleKoreanChars.length)];
+                    }
+                }
+                document.title = randomTitle;
+                titleIterations++;
+            } else {
+                document.title = finalTitle;
+                clearInterval(titleInterval);
+            }
+        }, 100);
+
+        renderSocialLinks();
+        fetchLanyard();
+        
+        setInterval(fetchLanyard, 5000);
+    </script>
+</body>
+</html>
